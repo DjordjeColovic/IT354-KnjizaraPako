@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pako | Korpa</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="zaglavlje" id="zaglavlje"></header>
+
+  <main>
+    <div id="poruka" class="poruka sakriveno"></div>
+    <h1>Korpa</h1>
+
+    <div class="korpa-raspored">
+      <section class="kartica">
+        <div id="stavke-korpe"></div>
+      </section>
+
+      <aside class="kartica" id="zbir">
+        <h2>Pregled</h2>
+        <div class="zbir-red"><span>Knjige</span><span id="medjuzbir">0 din</span></div>
+        <div class="zbir-red"><span>Dostava</span><span id="dostava">0 din</span></div>
+        <div class="zbir-red zbir-ukupno"><span>Ukupno</span><span id="ukupno">0 din</span></div>
+        <p class="napomena">Dostava je besplatna za porudžbine od 3000 din. Plaćanje je pouzećem.</p>
+        <a href="porucivanje.html" class="dugme" id="dugme-poruci">Nastavi na poručivanje</a>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="podnozje">Pako knjižara · IT354 Veb sistemi 1 · 2026</footer>
+
+  <script src="js/api.js"></script>
+  <script src="js/sesija.js"></script>
+  <script src="js/zajednicko.js"></script>
+  <script src="js/korpa.js"></script>
+</body>
+</html>
