@@ -31,6 +31,7 @@ Urađeno:
 - registracija novog naloga
 - početna stranica
 - katalog sa pretragom, filterima i sortiranjem
+- detalji knjige i recenzije
 
 ## Servis za podatke
 

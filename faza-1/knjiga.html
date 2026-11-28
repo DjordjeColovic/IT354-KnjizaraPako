@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pako | Knjiga</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="zaglavlje" id="zaglavlje"></header>
+
+  <main>
+    <div id="poruka" class="poruka sakriveno"></div>
+    <p><a href="katalog.html">← Nazad na katalog</a></p>
+
+    <section class="detalji" id="detalji"></section>
+
+    <section class="kartica">
+      <h2 id="naslov-recenzija">Recenzije</h2>
+      <div id="lista-recenzija"></div>
+    </section>
+
+    <section class="kartica sakriveno" id="sekcija-forma">
+      <h2 id="naslov-forme">Napišite recenziju</h2>
+      <div id="poruka-recenzija" class="poruka sakriveno"></div>
+      <form id="forma-recenzija" novalidate>
+        <div class="polje">
+          <label for="ocena">Ocena</label>
+          <select id="ocena">
+            <option value="">Izaberite ocenu</option>
+            <option value="5">5 – odlična</option>
+            <option value="4">4 – vrlo dobra</option>
+            <option value="3">3 – dobra</option>
+            <option value="2">2 – slaba</option>
+            <option value="1">1 – loša</option>
+          </select>
+        </div>
+        <div class="polje">
+          <label for="tekst">Utisak</label>
+          <textarea id="tekst" maxlength="500"></textarea>
+        </div>
+        <div class="obrazac-dno">
+          <button type="submit" class="dugme" id="dugme-recenzija">Objavi recenziju</button>
+          <button type="button" class="dugme dugme-svetlo sakriveno" id="otkazi-izmenu">Otkaži izmenu</button>
+        </div>
+      </form>
+    </section>
+
+    <p class="kartica sakriveno" id="poziv-prijava">
+      <a href="prijava.html">Prijavite se</a> da biste kupili knjigu i napisali recenziju.
+    </p>
+  </main>
+
+  <footer class="podnozje">Pako knjižara · IT354 Veb sistemi 1 · 2026</footer>
+
+  <script src="js/api.js"></script>
+  <script src="js/sesija.js"></script>
+  <script src="js/zajednicko.js"></script>
+  <script src="js/knjiga.js"></script>
+</body>
+</html>
