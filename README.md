@@ -33,6 +33,7 @@ Urađeno:
 - katalog sa pretragom, filterima i sortiranjem
 - detalji knjige i recenzije
 - korpa i poručivanje
+- pregled i otkazivanje porudžbina
 
 ## Servis za podatke
 
