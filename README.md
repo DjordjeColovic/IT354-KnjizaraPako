@@ -34,6 +34,7 @@ Urađeno:
 - detalji knjige i recenzije
 - korpa i poručivanje
 - pregled i otkazivanje porudžbina
+- administratorski panel: pregled, knjige, autori i žanrovi
 
 ## Servis za podatke
 

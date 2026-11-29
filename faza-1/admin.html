@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pako | Admin panel</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="zaglavlje" id="zaglavlje"></header>
+
+  <main>
+    <h1>Administratorski panel</h1>
+    <div id="poruka" class="poruka sakriveno"></div>
+
+    <nav class="tabovi">
+      <button type="button" class="tab aktivan" data-tab="pregled">Pregled</button>
+      <button type="button" class="tab" data-tab="knjige">Knjige</button>
+      <button type="button" class="tab" data-tab="autori">Autori</button>
+      <button type="button" class="tab" data-tab="zanrovi">Žanrovi</button>
+    </nav>
+
+    <section id="tab-pregled" class="tab-sadrzaj">
+      <div class="statistika" id="statistika"></div>
+      <div class="dve-kolone">
+        <div class="kartica">
+          <h2>Poslednje porudžbine</h2>
+          <div class="tabela-omotac" id="poslednje-porudzbine"></div>
+        </div>
+        <div class="kartica">
+          <h2>Malo na stanju</h2>
+          <div class="tabela-omotac" id="malo-na-stanju"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-knjige" class="tab-sadrzaj sakriveno">
+      <div class="kartica">
+        <h2 id="naslov-forme-knjiga">Nova knjiga</h2>
+        <form id="forma-knjiga" novalidate>
+          <div class="polje">
+            <label for="knjiga-naslov">Naslov</label>
+            <input type="text" id="knjiga-naslov">
+          </div>
+          <div class="polja-red">
+            <div class="polje">
+              <label for="knjiga-autor">Autor</label>
+              <select id="knjiga-autor"></select>
+            </div>
+            <div class="polje">
+              <label for="knjiga-zanr">Žanr</label>
+              <select id="knjiga-zanr"></select>
+            </div>
+          </div>
+          <div class="polja-red">
+            <div class="polje">
+              <label for="knjiga-cena">Cena (din)</label>
+              <input type="number" id="knjiga-cena" min="1">
+            </div>
+            <div class="polje">
+              <label for="knjiga-stanje">Na stanju</label>
+              <input type="number" id="knjiga-stanje" min="0">
+            </div>
+          </div>
+          <div class="polja-red">
+            <div class="polje">
+              <label for="knjiga-godina">Godina</label>
+              <input type="number" id="knjiga-godina">
+            </div>
+            <div class="polje">
+              <label for="knjiga-strane">Broj strana</label>
+              <input type="number" id="knjiga-strane" min="1">
+            </div>
+          </div>
+          <div class="polja-red">
+            <div class="polje">
+              <label for="knjiga-povez">Povez</label>
+              <select id="knjiga-povez">
+                <option value="mek">Mek</option>
+                <option value="tvrd">Tvrd</option>
+              </select>
+            </div>
+            <div class="polje">
+              <label for="knjiga-boja">Boja korice</label>
+              <input type="color" id="knjiga-boja" value="#2f5d50">
+            </div>
+          </div>
+          <div class="polje">
+            <label for="knjiga-opis">Opis</label>
+            <textarea id="knjiga-opis"></textarea>
+          </div>
+          <div class="obrazac-dno">
+            <button type="submit" class="dugme" id="dugme-knjiga">Dodaj knjigu</button>
+            <button type="button" class="dugme dugme-svetlo sakriveno" id="otkazi-knjiga">Otkaži</button>
+          </div>
+        </form>
+      </div>
+      <div class="kartica tabela-omotac" id="tabela-knjige"></div>
+    </section>
+
+    <section id="tab-autori" class="tab-sadrzaj sakriveno">
+      <div class="kartica">
+        <h2 id="naslov-forme-autor">Novi autor</h2>
+        <form id="forma-autor" novalidate>
+          <div class="polja-red">
+            <div class="polje">
+              <label for="autor-ime">Ime</label>
+              <input type="text" id="autor-ime">
+            </div>
+            <div class="polje">
+              <label for="autor-prezime">Prezime</label>
+              <input type="text" id="autor-prezime">
+            </div>
+          </div>
+          <div class="polje">
+            <label for="autor-zemlja">Zemlja</label>
+            <input type="text" id="autor-zemlja">
+          </div>
+          <div class="polje">
+            <label for="autor-biografija">Biografija</label>
+            <textarea id="autor-biografija"></textarea>
+          </div>
+          <div class="obrazac-dno">
+            <button type="submit" class="dugme" id="dugme-autor">Dodaj autora</button>
+            <button type="button" class="dugme dugme-svetlo sakriveno" id="otkazi-autor">Otkaži</button>
+          </div>
+        </form>
+      </div>
+      <div class="kartica tabela-omotac" id="tabela-autori"></div>
+    </section>
+
+    <section id="tab-zanrovi" class="tab-sadrzaj sakriveno">
+      <div class="kartica">
+        <h2 id="naslov-forme-zanr">Novi žanr</h2>
+        <form id="forma-zanr" novalidate>
+          <div class="polje">
+            <label for="zanr-naziv">Naziv</label>
+            <input type="text" id="zanr-naziv">
+          </div>
+          <div class="polje">
+            <label for="zanr-opis">Opis</label>
+            <textarea id="zanr-opis"></textarea>
+          </div>
+          <div class="obrazac-dno">
+            <button type="submit" class="dugme" id="dugme-zanr">Dodaj žanr</button>
+            <button type="button" class="dugme dugme-svetlo sakriveno" id="otkazi-zanr">Otkaži</button>
+          </div>
+        </form>
+      </div>
+      <div class="kartica tabela-omotac" id="tabela-zanrovi"></div>
+    </section>
+  </main>
+
+  <footer class="podnozje">Pako knjižara · IT354 Veb sistemi 1 · 2026</footer>
+
+  <script src="js/api.js"></script>
+  <script src="js/sesija.js"></script>
+  <script src="js/zajednicko.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>
