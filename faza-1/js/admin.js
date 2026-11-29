@@ -368,12 +368,120 @@ function obrisiZanr(id) {
   izvrsi(() => obrisi("/zanrovi/" + id), "Žanr je obrisan.");
 }
 
+const filterStatus = document.getElementById("filter-status");
+
+function prikaziPorudzbineAdmin() {
+  const izabrane = podaci.porudzbine
+    .filter((porudzbina) => filterStatus.value === "" || porudzbina.status === filterStatus.value)
+    .sort((a, b) => new Date(b.datum) - new Date(a.datum));
+
+  const redovi = izabrane.map((porudzbina) => {
+    const stavke = podaci.stavke.filter((stavka) => stavka.porudzbinaId === porudzbina.id);
+    const spisak = stavke
+      .map((stavka) => {
+        const knjiga = podaci.knjige.find((element) => element.id === stavka.knjigaId);
+        return (knjiga ? ocisti(knjiga.naslov) : "Obrisana knjiga") + " × " + stavka.kolicina;
+      })
+      .join("<br>");
+    let akcije = "";
+    if (porudzbina.status === "nova") {
+      akcije = `<button type="button" class="dugme dugme-sporedno dugme-malo" onclick="promeniStatus(${porudzbina.id}, 'poslata')">Pošalji</button>`;
+    }
+    if (porudzbina.status === "poslata") {
+      akcije = `<button type="button" class="dugme dugme-sporedno dugme-malo" onclick="promeniStatus(${porudzbina.id}, 'isporučena')">Isporučena</button>`;
+    }
+    if (porudzbina.status === "nova" || porudzbina.status === "poslata") {
+      akcije += `<button type="button" class="dugme dugme-opasno dugme-malo" onclick="promeniStatus(${porudzbina.id}, 'otkazana')">Otkaži</button>`;
+    }
+    return `
+      <tr>
+        <td>#${porudzbina.id}</td>
+        <td>${ocisti(imeKupca(porudzbina.korisnikId))}<br><span class="napomena">${ocisti(porudzbina.grad)}, ${ocisti(porudzbina.telefon)}</span></td>
+        <td>${formatDatum(porudzbina.datum)}</td>
+        <td>${spisak}</td>
+        <td>${formatCena(porudzbina.ukupno)}</td>
+        <td><span class="status status-${porudzbina.status}">${porudzbina.status}</span></td>
+        <td class="akcije">${akcije}</td>
+      </tr>
+    `;
+  });
+  document.getElementById("tabela-porudzbine").innerHTML = tabela(["Broj", "Kupac", "Datum", "Knjige", "Ukupno", "Status", ""], redovi, "Nema porudžbina sa izabranim statusom.");
+}
+
+function promeniStatus(id, status) {
+  if (status === "otkazana" && !confirm("Otkazati porudžbinu #" + id + "? Knjige se vraćaju na stanje.")) {
+    return;
+  }
+  izvrsi(async () => {
+    await promeni("/porudzbine/" + id, { status });
+    if (status === "otkazana") {
+      const stavke = podaci.stavke.filter((stavka) => stavka.porudzbinaId === id);
+      for (const stavka of stavke) {
+        const knjiga = podaci.knjige.find((element) => element.id === stavka.knjigaId);
+        if (knjiga) {
+          await promeni("/knjige/" + knjiga.id, { naStanju: knjiga.naStanju + stavka.kolicina });
+        }
+      }
+    }
+  }, "Status porudžbine #" + id + " je promenjen u „" + status + "“.");
+}
+
+filterStatus.addEventListener("change", prikaziPorudzbineAdmin);
+
+function prikaziKorisnike() {
+  const redovi = podaci.korisnici.map((korisnik) => {
+    const brojPorudzbina = podaci.porudzbine.filter((porudzbina) => porudzbina.korisnikId === korisnik.id).length;
+    const jaSam = korisnik.id === administrator.id;
+    const akcije = jaSam
+      ? `<span class="napomena">Vaš nalog</span>`
+      : `<button type="button" class="dugme dugme-svetlo dugme-malo" onclick="promeniUlogu(${korisnik.id})">${korisnik.uloga === "admin" ? "Postavi za kupca" : "Postavi za admina"}</button>
+         <button type="button" class="dugme dugme-opasno dugme-malo" onclick="obrisiKorisnika(${korisnik.id})">Obriši</button>`;
+    return `
+      <tr>
+        <td>${ocisti(korisnik.ime + " " + korisnik.prezime)}</td>
+        <td>${ocisti(korisnik.email)}</td>
+        <td>${ocisti(korisnik.grad)}</td>
+        <td>${korisnik.uloga}</td>
+        <td>${brojPorudzbina}</td>
+        <td>${formatDatum(korisnik.datumRegistracije)}</td>
+        <td class="akcije">${akcije}</td>
+      </tr>
+    `;
+  });
+  document.getElementById("tabela-korisnici").innerHTML = tabela(["Ime i prezime", "Email", "Grad", "Uloga", "Porudžbina", "Registrovan", ""], redovi, "Nema korisnika.");
+}
+
+function promeniUlogu(id) {
+  const korisnik = podaci.korisnici.find((element) => element.id === id);
+  const novaUloga = korisnik.uloga === "admin" ? "kupac" : "admin";
+  izvrsi(() => promeni("/korisnici/" + id, { uloga: novaUloga }), "Korisnik " + korisnik.ime + " je sada " + novaUloga + ".");
+}
+
+function obrisiKorisnika(id) {
+  if (podaci.porudzbine.some((porudzbina) => porudzbina.korisnikId === id)) {
+    prikaziPoruku(porukaAdmin, "Korisnik ima porudžbine i ne može da se obriše.");
+    return;
+  }
+  if (!confirm("Obrisati korisnika i njegove recenzije?")) {
+    return;
+  }
+  izvrsi(async () => {
+    const recenzije = podaci.recenzije.filter((recenzija) => recenzija.korisnikId === id);
+    for (const recenzija of recenzije) {
+      await obrisi("/recenzije/" + recenzija.id);
+    }
+    await obrisi("/korisnici/" + id);
+  }, "Korisnik je obrisan.");
+}
+
 function prikaziSve() {
   prikaziPregled();
   popuniIzbore();
   prikaziKnjigeAdmin();
   prikaziAutore();
   prikaziZanrove();
+  prikaziPorudzbineAdmin();
+  prikaziKorisnike();
 }
 
 async function ucitajSve() {

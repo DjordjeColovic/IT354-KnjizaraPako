@@ -18,6 +18,8 @@
       <button type="button" class="tab" data-tab="knjige">Knjige</button>
       <button type="button" class="tab" data-tab="autori">Autori</button>
       <button type="button" class="tab" data-tab="zanrovi">Žanrovi</button>
+      <button type="button" class="tab" data-tab="porudzbine">Porudžbine</button>
+      <button type="button" class="tab" data-tab="korisnici">Korisnici</button>
     </nav>
 
     <section id="tab-pregled" class="tab-sadrzaj">
@@ -148,6 +150,26 @@
         </form>
       </div>
       <div class="kartica tabela-omotac" id="tabela-zanrovi"></div>
+    </section>
+
+    <section id="tab-porudzbine" class="tab-sadrzaj sakriveno">
+      <div class="kartica">
+        <div class="naslov-strane">
+          <h2>Porudžbine</h2>
+          <select id="filter-status" class="izbor-statusa">
+            <option value="">Svi statusi</option>
+            <option value="nova">Nove</option>
+            <option value="poslata">Poslate</option>
+            <option value="isporučena">Isporučene</option>
+            <option value="otkazana">Otkazane</option>
+          </select>
+        </div>
+        <div class="tabela-omotac" id="tabela-porudzbine"></div>
+      </div>
+    </section>
+
+    <section id="tab-korisnici" class="tab-sadrzaj sakriveno">
+      <div class="kartica tabela-omotac" id="tabela-korisnici"></div>
     </section>
   </main>
 
