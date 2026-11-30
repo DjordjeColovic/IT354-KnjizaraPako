@@ -15,7 +15,7 @@ Entiteti: korisnik, žanr, autor, knjiga, porudžbina, stavka porudžbine i rece
 | Faza | Podfolder | Tehnologije | Status |
 |---|---|---|---|
 | 1 | faza-1 | HTML, CSS, JavaScript, fetch | završena |
-| 2 | faza-2 | React, React Router, običan CSS | nije započeta |
+| 2 | faza-2 | React, React Router, običan CSS | u izradi |
 | 3 | faza-3 | Tailwind CSS, useContext | nije započeta |
 | 4 | faza-4 | nova biblioteka | nije započeta |
 | 5 | faza-5 | AI servis preko API-ja | nije započeta |
@@ -36,6 +36,12 @@ Urađeno:
 - pregled i otkazivanje porudžbina
 - administratorski panel: pregled, knjige, autori i žanrovi
 - administratorski panel: porudžbine i korisnici
+
+## Faza 2
+
+Urađeno:
+
+- Vite projekat sa React-om i React Router-om
 
 ## Servis za podatke
 
@@ -60,6 +66,26 @@ npm run faza1
 ```
 
 Aplikacija je dostupna na adresi http://localhost:3000.
+
+## Pokretanje faze 2
+
+Prvo se u jednom terminalu pokreće servis za podatke:
+
+```
+cd server
+npm install
+npm start
+```
+
+Zatim se u drugom terminalu pokreće React aplikacija:
+
+```
+cd faza-2
+npm install
+npm run dev
+```
+
+Aplikacija je dostupna na adresi http://localhost:5173.
 
 ## Test nalozi
 
