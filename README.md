@@ -43,6 +43,7 @@ Urađeno:
 
 - Vite projekat sa React-om i React Router-om
 - stilovi i zajedničke funkcije za servis, sesiju i korpu
+- glavna komponenta sa stanjem, zaglavljem i rutama
 
 ## Servis za podatke
 
