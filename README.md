@@ -42,6 +42,7 @@ Urađeno:
 Urađeno:
 
 - Vite projekat sa React-om i React Router-om
+- stilovi i zajedničke funkcije za servis, sesiju i korpu
 
 ## Servis za podatke
 
