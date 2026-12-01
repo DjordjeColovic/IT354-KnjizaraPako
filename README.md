@@ -46,6 +46,7 @@ Urađeno:
 - glavna komponenta sa stanjem, zaglavljem i rutama
 - prijava i registracija
 - početna stranica
+- katalog sa pretragom, filterima i sortiranjem
 
 ## Servis za podatke
 

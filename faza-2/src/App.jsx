@@ -3,6 +3,7 @@ import { Routes, Route } from "react-router";
 import Zaglavlje from "./komponente/Zaglavlje.jsx";
 import Preusmeri from "./komponente/Preusmeri.jsx";
 import Pocetna from "./stranice/Pocetna.jsx";
+import Katalog from "./stranice/Katalog.jsx";
 import Prijava from "./stranice/Prijava.jsx";
 import Registracija from "./stranice/Registracija.jsx";
 import NePostoji from "./stranice/NePostoji.jsx";
@@ -39,6 +40,7 @@ function App() {
       <main>
         <Routes>
           <Route path="/" element={<Pocetna />} />
+          <Route path="/katalog" element={<Katalog />} />
           <Route path="/prijava" element={samoZaGoste(<Prijava prijavi={prijavi} zasticenaStranica={false} />)} />
           <Route path="/registracija" element={samoZaGoste(<Registracija />)} />
           <Route path="*" element={<NePostoji />} />
