@@ -45,6 +45,7 @@ Urađeno:
 - stilovi i zajedničke funkcije za servis, sesiju i korpu
 - glavna komponenta sa stanjem, zaglavljem i rutama
 - prijava i registracija
+- početna stranica
 
 ## Servis za podatke
 
