@@ -47,6 +47,7 @@ Urađeno:
 - prijava i registracija
 - početna stranica
 - katalog sa pretragom, filterima i sortiranjem
+- detalji knjige i recenzije
 
 ## Servis za podatke
 

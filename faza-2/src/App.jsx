@@ -4,10 +4,11 @@ import Zaglavlje from "./komponente/Zaglavlje.jsx";
 import Preusmeri from "./komponente/Preusmeri.jsx";
 import Pocetna from "./stranice/Pocetna.jsx";
 import Katalog from "./stranice/Katalog.jsx";
+import Knjiga from "./stranice/Knjiga.jsx";
 import Prijava from "./stranice/Prijava.jsx";
 import Registracija from "./stranice/Registracija.jsx";
 import NePostoji from "./stranice/NePostoji.jsx";
-import { ucitajKorisnika, sacuvajKorisnika, obrisiKorisnika, ucitajKorpu } from "./sesija.js";
+import { ucitajKorisnika, sacuvajKorisnika, obrisiKorisnika, ucitajKorpu, sacuvajKorpu } from "./sesija.js";
 
 function App() {
   const [korisnik, setKorisnik] = useState(ucitajKorisnika());
@@ -23,6 +24,25 @@ function App() {
   function odjavi() {
     obrisiKorisnika();
     window.location.href = "/?poruka=odjava";
+  }
+
+  function postaviKorpu(novaKorpa) {
+    sacuvajKorpu(korisnik, novaKorpa);
+    setKorpa(novaKorpa);
+  }
+
+  function dodajUKorpu(knjigaId, kolicina, naStanju) {
+    const postojeca = korpa.find((stavka) => stavka.knjigaId === knjigaId);
+    const vecUKorpi = postojeca ? postojeca.kolicina : 0;
+    if (vecUKorpi + kolicina > naStanju) {
+      return false;
+    }
+    if (postojeca) {
+      postaviKorpu(korpa.map((stavka) => (stavka.knjigaId === knjigaId ? { ...stavka, kolicina: stavka.kolicina + kolicina } : stavka)));
+    } else {
+      postaviKorpu([...korpa, { knjigaId, kolicina }]);
+    }
+    return true;
   }
 
   const brojUKorpi = korpa.reduce((zbir, stavka) => zbir + stavka.kolicina, 0);
@@ -41,6 +61,7 @@ function App() {
         <Routes>
           <Route path="/" element={<Pocetna />} />
           <Route path="/katalog" element={<Katalog />} />
+          <Route path="/knjiga/:id" element={<Knjiga korisnik={korisnik} dodajUKorpu={dodajUKorpu} />} />
           <Route path="/prijava" element={samoZaGoste(<Prijava prijavi={prijavi} zasticenaStranica={false} />)} />
           <Route path="/registracija" element={samoZaGoste(<Registracija />)} />
           <Route path="*" element={<NePostoji />} />
