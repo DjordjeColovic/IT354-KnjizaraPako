@@ -3,7 +3,7 @@ import Poruka from "../komponente/Poruka.jsx";
 import StavkaKorpe from "../komponente/StavkaKorpe.jsx";
 import ZbirKorpe from "../komponente/ZbirKorpe.jsx";
 import { ucitaj } from "../api.js";
-import { greska, izracunajDostavu } from "../pomocne.js";
+import { greska, izracunajDostavu, upitPoId } from "../pomocne.js";
 
 function Korpa({ korpa, postaviKorpu, promeniKolicinu, ukloniIzKorpe }) {
   const [knjige, setKnjige] = useState([]);
@@ -14,18 +14,22 @@ function Korpa({ korpa, postaviKorpu, promeniKolicinu, ukloniIzKorpe }) {
   useEffect(() => {
     async function ucitajKorpu() {
       try {
-        const [sveKnjige, sviAutori] = await Promise.all([ucitaj("/knjige"), ucitaj("/autori")]);
-        setKnjige(sveKnjige);
+        const idevi = korpa.map((stavka) => stavka.knjigaId);
+        const [knjigeKorpe, sviAutori] = await Promise.all([
+          idevi.length > 0 ? ucitaj("/knjige?" + upitPoId("id", idevi)) : [],
+          ucitaj("/autori")
+        ]);
+        setKnjige(knjigeKorpe);
         setAutori(sviAutori);
         setUcitano(true);
 
         const ispravljena = korpa
           .filter((stavka) => {
-            const knjiga = sveKnjige.find((element) => element.id === stavka.knjigaId);
+            const knjiga = knjigeKorpe.find((element) => element.id === stavka.knjigaId);
             return knjiga && knjiga.naStanju > 0;
           })
           .map((stavka) => {
-            const knjiga = sveKnjige.find((element) => element.id === stavka.knjigaId);
+            const knjiga = knjigeKorpe.find((element) => element.id === stavka.knjigaId);
             return { ...stavka, kolicina: Math.min(stavka.kolicina, knjiga.naStanju) };
           });
         if (JSON.stringify(ispravljena) !== JSON.stringify(korpa)) {

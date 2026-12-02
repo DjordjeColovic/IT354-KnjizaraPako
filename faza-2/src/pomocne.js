@@ -59,6 +59,10 @@ export function izracunajDostavu(iznos) {
   return iznos >= 3000 || iznos === 0 ? 0 : 300;
 }
 
+export function upitPoId(polje, vrednosti) {
+  return vrednosti.map((vrednost) => polje + "=" + vrednost).join("&");
+}
+
 export const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 export const TELEFON_REGEX = /^06\d{7,8}$/;
 export const POSTANSKI_REGEX = /^\d{5}$/;

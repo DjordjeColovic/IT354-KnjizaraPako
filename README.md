@@ -51,6 +51,7 @@ Urađeno:
 - detalji knjige i recenzije
 - korpa i poručivanje
 - pregled i otkazivanje porudžbina
+- optimizacija učitavanja i upisa podataka
 
 ## Servis za podatke
 

@@ -5,7 +5,7 @@ import DetaljiKnjige from "../komponente/DetaljiKnjige.jsx";
 import ListaRecenzija from "../komponente/ListaRecenzija.jsx";
 import RecenzijaForma from "../komponente/RecenzijaForma.jsx";
 import { ucitaj, kreiraj, izmeni, obrisi } from "../api.js";
-import { greska } from "../pomocne.js";
+import { greska, upitPoId } from "../pomocne.js";
 
 function Knjiga({ korisnik, dodajUKorpu }) {
   const { id } = useParams();
@@ -27,18 +27,20 @@ function Knjiga({ korisnik, dodajUKorpu }) {
           return;
         }
         const izabrana = pronadjene[0];
-        const [autorKnjige, zanrKnjige, recenzijeKnjige, sviKorisnici] = await Promise.all([
+        const [autorKnjige, zanrKnjige, recenzijeKnjige] = await Promise.all([
           ucitaj("/autori/" + izabrana.autorId),
           ucitaj("/zanrovi/" + izabrana.zanrId),
-          ucitaj("/recenzije?knjigaId=" + izabrana.id),
-          ucitaj("/korisnici")
+          ucitaj("/recenzije?knjigaId=" + izabrana.id)
         ]);
+        const autoriRecenzija = recenzijeKnjige.length > 0
+          ? await ucitaj("/korisnici?" + upitPoId("id", recenzijeKnjige.map((recenzija) => recenzija.korisnikId)))
+          : [];
         document.title = "Pako | " + izabrana.naslov;
         setKnjiga(izabrana);
         setAutor(autorKnjige);
         setZanr(zanrKnjige);
         setRecenzije(recenzijeKnjige);
-        setKorisnici(sviKorisnici);
+        setKorisnici(autoriRecenzija);
       } catch (e) {
         setPoruka(greska(e.message));
       }
@@ -60,6 +62,7 @@ function Knjiga({ korisnik, dodajUKorpu }) {
           datum: new Date().toISOString()
         });
         setRecenzije([...recenzije, nova]);
+        setKorisnici([...korisnici, korisnik]);
       }
       setRecenzijaZaIzmenu(null);
       setPorukaRecenzija(null);

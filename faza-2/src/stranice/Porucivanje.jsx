@@ -3,7 +3,7 @@ import Poruka from "../komponente/Poruka.jsx";
 import ZbirKorpe from "../komponente/ZbirKorpe.jsx";
 import Preusmeri from "../komponente/Preusmeri.jsx";
 import { ucitaj, kreiraj, promeni } from "../api.js";
-import { greska, formatCena, izracunajDostavu, POSTANSKI_REGEX, TELEFON_REGEX } from "../pomocne.js";
+import { greska, formatCena, izracunajDostavu, upitPoId, POSTANSKI_REGEX, TELEFON_REGEX } from "../pomocne.js";
 
 function proveriPodatke(podaci) {
   if (!podaci.adresa || !podaci.grad || !podaci.postanskiBroj || !podaci.telefon) {
@@ -27,10 +27,14 @@ function Porucivanje({ korisnik, korpa, isprazniKorpu }) {
   const [slanje, setSlanje] = useState(false);
   const [poruka, setPoruka] = useState(null);
 
+  function ucitajKnjigeIzKorpe() {
+    return ucitaj("/knjige?" + upitPoId("id", korpa.map((stavka) => stavka.knjigaId)));
+  }
+
   useEffect(() => {
     async function ucitajKnjige() {
       try {
-        setKnjige(await ucitaj("/knjige"));
+        setKnjige(await ucitajKnjigeIzKorpe());
       } catch (e) {
         setPoruka(greska(e.message));
       }
@@ -67,7 +71,7 @@ function Porucivanje({ korisnik, korpa, isprazniKorpu }) {
 
     setSlanje(true);
     try {
-      const trenutneKnjige = await ucitaj("/knjige");
+      const trenutneKnjige = await ucitajKnjigeIzKorpe();
       for (const stavka of korpa) {
         const knjiga = trenutneKnjige.find((element) => element.id === stavka.knjigaId);
         if (!knjiga || knjiga.naStanju < stavka.kolicina) {
@@ -87,16 +91,18 @@ function Porucivanje({ korisnik, korpa, isprazniKorpu }) {
         ukupno: iznosi.ukupno
       });
 
+      const zahtevi = [];
       for (const stavka of korpa) {
         const knjiga = trenutneKnjige.find((element) => element.id === stavka.knjigaId);
-        await kreiraj("/stavke", {
+        zahtevi.push(kreiraj("/stavke", {
           porudzbinaId: porudzbina.id,
           knjigaId: knjiga.id,
           kolicina: stavka.kolicina,
           cena: knjiga.cena
-        });
-        await promeni("/knjige/" + knjiga.id, { naStanju: knjiga.naStanju - stavka.kolicina });
+        }));
+        zahtevi.push(promeni("/knjige/" + knjiga.id, { naStanju: knjiga.naStanju - stavka.kolicina }));
       }
+      await Promise.all(zahtevi);
 
       isprazniKorpu();
       window.location.href = "/moje-porudzbine?poruka=poruceno";

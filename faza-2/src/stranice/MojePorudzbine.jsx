@@ -2,7 +2,7 @@ import { useState, useEffect } from "react";
 import Poruka from "../komponente/Poruka.jsx";
 import PorudzbinaKartica from "../komponente/PorudzbinaKartica.jsx";
 import { ucitaj, promeni } from "../api.js";
-import { porukaIzAdrese, greska, uspeh } from "../pomocne.js";
+import { porukaIzAdrese, greska, uspeh, upitPoId } from "../pomocne.js";
 
 function MojePorudzbine({ korisnik }) {
   const [porudzbine, setPorudzbine] = useState([]);
@@ -12,14 +12,16 @@ function MojePorudzbine({ korisnik }) {
   const [poruka, setPoruka] = useState(porukaIzAdrese());
 
   async function ucitajPorudzbine() {
-    const [mojePorudzbine, sveStavke, sveKnjige] = await Promise.all([
-      ucitaj("/porudzbine?korisnikId=" + korisnik.id),
-      ucitaj("/stavke"),
-      ucitaj("/knjige")
-    ]);
+    const mojePorudzbine = await ucitaj("/porudzbine?korisnikId=" + korisnik.id);
+    let stavkePorudzbina = [];
+    let knjigePorudzbina = [];
+    if (mojePorudzbine.length > 0) {
+      stavkePorudzbina = await ucitaj("/stavke?" + upitPoId("porudzbinaId", mojePorudzbine.map((porudzbina) => porudzbina.id)));
+      knjigePorudzbina = await ucitaj("/knjige?" + upitPoId("id", stavkePorudzbina.map((stavka) => stavka.knjigaId)));
+    }
     setPorudzbine(mojePorudzbine.sort((a, b) => new Date(b.datum) - new Date(a.datum)));
-    setStavke(sveStavke);
-    setKnjige(sveKnjige);
+    setStavke(stavkePorudzbina);
+    setKnjige(knjigePorudzbina);
     setUcitano(true);
   }
 
@@ -40,10 +42,13 @@ function MojePorudzbine({ korisnik }) {
       }
       await promeni("/porudzbine/" + id, { status: "otkazana" });
       const stavkePorudzbine = stavke.filter((stavka) => stavka.porudzbinaId === id);
-      for (const stavka of stavkePorudzbine) {
-        const knjiga = await ucitaj("/knjige/" + stavka.knjigaId);
-        await promeni("/knjige/" + knjiga.id, { naStanju: knjiga.naStanju + stavka.kolicina });
-      }
+      const knjigeZaVracanje = await ucitaj("/knjige?" + upitPoId("id", stavkePorudzbine.map((stavka) => stavka.knjigaId)));
+      await Promise.all(
+        stavkePorudzbine.map((stavka) => {
+          const knjiga = knjigeZaVracanje.find((element) => element.id === stavka.knjigaId);
+          return promeni("/knjige/" + knjiga.id, { naStanju: knjiga.naStanju + stavka.kolicina });
+        })
+      );
       setPoruka(uspeh("Porudžbina #" + id + " je otkazana."));
       await ucitajPorudzbine();
     } catch (e) {
