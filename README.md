@@ -48,6 +48,7 @@ Urađeno:
 - početna stranica
 - katalog sa pretragom, filterima i sortiranjem
 - detalji knjige i recenzije
+- korpa i poručivanje
 
 ## Servis za podatke
 

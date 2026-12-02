@@ -7,6 +7,8 @@ import Katalog from "./stranice/Katalog.jsx";
 import Knjiga from "./stranice/Knjiga.jsx";
 import Prijava from "./stranice/Prijava.jsx";
 import Registracija from "./stranice/Registracija.jsx";
+import Korpa from "./stranice/Korpa.jsx";
+import Porucivanje from "./stranice/Porucivanje.jsx";
 import NePostoji from "./stranice/NePostoji.jsx";
 import { ucitajKorisnika, sacuvajKorisnika, obrisiKorisnika, ucitajKorpu, sacuvajKorpu } from "./sesija.js";
 
@@ -45,11 +47,30 @@ function App() {
     return true;
   }
 
+  function promeniKolicinu(knjigaId, kolicina) {
+    postaviKorpu(korpa.map((stavka) => (stavka.knjigaId === knjigaId ? { ...stavka, kolicina } : stavka)));
+  }
+
+  function ukloniIzKorpe(knjigaId) {
+    postaviKorpu(korpa.filter((stavka) => stavka.knjigaId !== knjigaId));
+  }
+
+  function isprazniKorpu() {
+    postaviKorpu([]);
+  }
+
   const brojUKorpi = korpa.reduce((zbir, stavka) => zbir + stavka.kolicina, 0);
 
   function samoZaGoste(stranica) {
     if (korisnik) {
       return <Preusmeri adresa={korisnik.uloga === "admin" ? "/admin" : "/katalog"} />;
+    }
+    return stranica;
+  }
+
+  function samoZaPrijavljene(stranica) {
+    if (!korisnik) {
+      return <Prijava prijavi={prijavi} zasticenaStranica={true} />;
     }
     return stranica;
   }
@@ -64,6 +85,16 @@ function App() {
           <Route path="/knjiga/:id" element={<Knjiga korisnik={korisnik} dodajUKorpu={dodajUKorpu} />} />
           <Route path="/prijava" element={samoZaGoste(<Prijava prijavi={prijavi} zasticenaStranica={false} />)} />
           <Route path="/registracija" element={samoZaGoste(<Registracija />)} />
+          <Route
+            path="/korpa"
+            element={samoZaPrijavljene(
+              <Korpa korpa={korpa} postaviKorpu={postaviKorpu} promeniKolicinu={promeniKolicinu} ukloniIzKorpe={ukloniIzKorpe} />
+            )}
+          />
+          <Route
+            path="/porucivanje"
+            element={samoZaPrijavljene(<Porucivanje korisnik={korisnik} korpa={korpa} isprazniKorpu={isprazniKorpu} />)}
+          />
           <Route path="*" element={<NePostoji />} />
         </Routes>
       </main>
