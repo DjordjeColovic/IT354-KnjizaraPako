@@ -30,9 +30,13 @@ function izracunajIznose() {
   return { medjuzbir, dostava, ukupno: medjuzbir + dostava };
 }
 
+function ucitajKnjigeIzKorpe() {
+  return ucitaj("/knjige?" + upitPoId("id", ucitajKorpu().map((stavka) => stavka.knjigaId)));
+}
+
 async function ucitajPregled() {
   try {
-    knjigePorudzbine = await ucitaj("/knjige");
+    knjigePorudzbine = await ucitajKnjigeIzKorpe();
     const korpa = ucitajKorpu();
     document.getElementById("pregled-stavki").innerHTML = korpa
       .map((stavka) => {
@@ -78,7 +82,7 @@ formaPorucivanje.addEventListener("submit", async (dogadjaj) => {
 
   dugmePotvrdi.disabled = true;
   try {
-    knjigePorudzbine = await ucitaj("/knjige");
+    knjigePorudzbine = await ucitajKnjigeIzKorpe();
     const korpa = ucitajKorpu();
     for (const stavka of korpa) {
       const knjiga = knjigePorudzbine.find((element) => element.id === stavka.knjigaId);
@@ -99,16 +103,18 @@ formaPorucivanje.addEventListener("submit", async (dogadjaj) => {
       ukupno: iznosi.ukupno
     });
 
+    const zahtevi = [];
     for (const stavka of korpa) {
       const knjiga = knjigePorudzbine.find((element) => element.id === stavka.knjigaId);
-      await kreiraj("/stavke", {
+      zahtevi.push(kreiraj("/stavke", {
         porudzbinaId: porudzbina.id,
         knjigaId: knjiga.id,
         kolicina: stavka.kolicina,
         cena: knjiga.cena
-      });
-      await promeni("/knjige/" + knjiga.id, { naStanju: knjiga.naStanju - stavka.kolicina });
+      }));
+      zahtevi.push(promeni("/knjige/" + knjiga.id, { naStanju: knjiga.naStanju - stavka.kolicina }));
     }
+    await Promise.all(zahtevi);
 
     isprazniKorpu();
     window.location.href = "moje-porudzbine.html?poruka=poruceno";

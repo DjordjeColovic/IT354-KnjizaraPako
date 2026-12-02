@@ -182,6 +182,7 @@ formaRecenzija.addEventListener("submit", async (dogadjaj) => {
         datum: new Date().toISOString()
       });
       recenzije.push(nova);
+      korisnici.push(korisnik);
     }
     resetujFormu();
     prikaziRecenzije();
@@ -207,14 +208,15 @@ async function ucitajKnjigu() {
       return;
     }
     knjiga = knjige[0];
-    const [autor, zanr, recenzijeKnjige, sviKorisnici] = await Promise.all([
+    const [autor, zanr, recenzijeKnjige] = await Promise.all([
       ucitaj("/autori/" + knjiga.autorId),
       ucitaj("/zanrovi/" + knjiga.zanrId),
-      ucitaj("/recenzije?knjigaId=" + knjiga.id),
-      ucitaj("/korisnici")
+      ucitaj("/recenzije?knjigaId=" + knjiga.id)
     ]);
     recenzije = recenzijeKnjige;
-    korisnici = sviKorisnici;
+    if (recenzije.length > 0) {
+      korisnici = await ucitaj("/korisnici?" + upitPoId("id", recenzije.map((recenzija) => recenzija.korisnikId)));
+    }
     prikaziDetalje(autor, zanr);
     prikaziRecenzije();
   } catch (greska) {

@@ -142,3 +142,7 @@ function knjigaKarticaHTML(knjiga, autor, recenzije) {
 function izracunajDostavu(iznos) {
   return iznos >= 3000 || iznos === 0 ? 0 : 300;
 }
+
+function upitPoId(polje, vrednosti) {
+  return vrednosti.map((vrednost) => polje + "=" + vrednost).join("&");
+}

@@ -75,10 +75,13 @@ function ukloniIzKorpe(knjigaId) {
 
 async function ucitajKorpuStranice() {
   try {
-    const [knjige, autori] = await Promise.all([ucitaj("/knjige"), ucitaj("/autori")]);
     const korpa = ucitajKorpu();
     const idevi = korpa.map((stavka) => stavka.knjigaId);
-    knjigeUKorpi = knjige.filter((knjiga) => idevi.includes(knjiga.id));
+    const [knjige, autori] = await Promise.all([
+      idevi.length > 0 ? ucitaj("/knjige?" + upitPoId("id", idevi)) : [],
+      ucitaj("/autori")
+    ]);
+    knjigeUKorpi = knjige;
     autoriKorpa = autori;
 
     const ispravljena = korpa

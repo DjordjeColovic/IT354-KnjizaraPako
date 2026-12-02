@@ -64,10 +64,13 @@ async function otkaziPorudzbinu(id) {
     }
     await promeni("/porudzbine/" + id, { status: "otkazana" });
     const stavke = sveStavke.filter((stavka) => stavka.porudzbinaId === id);
-    for (const stavka of stavke) {
-      const knjiga = await ucitaj("/knjige/" + stavka.knjigaId);
-      await promeni("/knjige/" + knjiga.id, { naStanju: knjiga.naStanju + stavka.kolicina });
-    }
+    const knjige = await ucitaj("/knjige?" + upitPoId("id", stavke.map((stavka) => stavka.knjigaId)));
+    await Promise.all(
+      stavke.map((stavka) => {
+        const knjiga = knjige.find((element) => element.id === stavka.knjigaId);
+        return promeni("/knjige/" + knjiga.id, { naStanju: knjiga.naStanju + stavka.kolicina });
+      })
+    );
     prikaziPoruku(porukaPorudzbine, "Porudžbina #" + id + " je otkazana.", "uspeh");
     await ucitajPorudzbine();
   } catch (greska) {
@@ -77,14 +80,12 @@ async function otkaziPorudzbinu(id) {
 
 async function ucitajPorudzbine() {
   try {
-    const [porudzbine, stavke, knjige] = await Promise.all([
-      ucitaj("/porudzbine?korisnikId=" + vlasnik.id),
-      ucitaj("/stavke"),
-      ucitaj("/knjige")
-    ]);
+    const porudzbine = await ucitaj("/porudzbine?korisnikId=" + vlasnik.id);
     mojePorudzbine = porudzbine.sort((a, b) => new Date(b.datum) - new Date(a.datum));
-    sveStavke = stavke;
-    knjigeIzPorudzbina = knjige;
+    if (porudzbine.length > 0) {
+      sveStavke = await ucitaj("/stavke?" + upitPoId("porudzbinaId", porudzbine.map((porudzbina) => porudzbina.id)));
+      knjigeIzPorudzbina = await ucitaj("/knjige?" + upitPoId("id", sveStavke.map((stavka) => stavka.knjigaId)));
+    }
     prikaziPorudzbine();
   } catch (greska) {
     prikaziPoruku(porukaPorudzbine, greska.message);

@@ -36,6 +36,7 @@ Urađeno:
 - pregled i otkazivanje porudžbina
 - administratorski panel: pregled, knjige, autori i žanrovi
 - administratorski panel: porudžbine i korisnici
+- optimizacija učitavanja i upisa podataka
 
 ## Faza 2
 
@@ -61,7 +62,15 @@ npm install
 npm start
 ```
 
-Servis radi na adresi http://localhost:3000.
+Servis radi na adresi http://localhost:3000. Ako se `db.json` menja ručno, servis treba ponovo pokrenuti.
+
+## Optimizacije
+
+Iste izmene važe u fazi 1 i fazi 2:
+
+- Stranice učitavaju samo podatke koji su im potrebni. Stranica knjige učitava samo autore recenzija, a ne sve korisnike sa lozinkama. Korpa i poručivanje učitavaju samo knjige iz korpe, a stranica Moje porudžbine samo stavke porudžbina prijavljenog kupca. Upit oblika `id=12&id=5` pravi funkcija `upitPoId`.
+- Upisi koji ne zavise jedan od drugog šalju se istovremeno pomoću `Promise.all`. Tako se šalju stavke porudžbine i umanjenje stanja, vraćanje stanja pri otkazivanju i brisanje recenzija uz knjigu ili korisnika.
+- Servis se pokreće bez opcije `--watch`. Sa njom se json-server ponovo pokretao posle svakog upisa u `db.json`, pa zahtev poslat u tom trenutku nije uspevao.
 
 ## Pokretanje faze 1
 

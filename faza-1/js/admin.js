@@ -214,9 +214,7 @@ function obrisiKnjigu(id) {
   }
   izvrsi(async () => {
     const recenzije = podaci.recenzije.filter((recenzija) => recenzija.knjigaId === id);
-    for (const recenzija of recenzije) {
-      await obrisi("/recenzije/" + recenzija.id);
-    }
+    await Promise.all(recenzije.map((recenzija) => obrisi("/recenzije/" + recenzija.id)));
     await obrisi("/knjige/" + id);
   }, "Knjiga je obrisana.");
 }
@@ -416,12 +414,12 @@ function promeniStatus(id, status) {
     await promeni("/porudzbine/" + id, { status });
     if (status === "otkazana") {
       const stavke = podaci.stavke.filter((stavka) => stavka.porudzbinaId === id);
-      for (const stavka of stavke) {
-        const knjiga = podaci.knjige.find((element) => element.id === stavka.knjigaId);
-        if (knjiga) {
-          await promeni("/knjige/" + knjiga.id, { naStanju: knjiga.naStanju + stavka.kolicina });
-        }
-      }
+      await Promise.all(
+        stavke.map((stavka) => {
+          const knjiga = podaci.knjige.find((element) => element.id === stavka.knjigaId);
+          return knjiga ? promeni("/knjige/" + knjiga.id, { naStanju: knjiga.naStanju + stavka.kolicina }) : null;
+        })
+      );
     }
   }, "Status porudžbine #" + id + " je promenjen u „" + status + "“.");
 }
@@ -467,9 +465,7 @@ function obrisiKorisnika(id) {
   }
   izvrsi(async () => {
     const recenzije = podaci.recenzije.filter((recenzija) => recenzija.korisnikId === id);
-    for (const recenzija of recenzije) {
-      await obrisi("/recenzije/" + recenzija.id);
-    }
+    await Promise.all(recenzije.map((recenzija) => obrisi("/recenzije/" + recenzija.id)));
     await obrisi("/korisnici/" + id);
   }, "Korisnik je obrisan.");
 }
