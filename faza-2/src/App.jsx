@@ -9,6 +9,7 @@ import Prijava from "./stranice/Prijava.jsx";
 import Registracija from "./stranice/Registracija.jsx";
 import Korpa from "./stranice/Korpa.jsx";
 import Porucivanje from "./stranice/Porucivanje.jsx";
+import MojePorudzbine from "./stranice/MojePorudzbine.jsx";
 import NePostoji from "./stranice/NePostoji.jsx";
 import { ucitajKorisnika, sacuvajKorisnika, obrisiKorisnika, ucitajKorpu, sacuvajKorpu } from "./sesija.js";
 
@@ -95,6 +96,7 @@ function App() {
             path="/porucivanje"
             element={samoZaPrijavljene(<Porucivanje korisnik={korisnik} korpa={korpa} isprazniKorpu={isprazniKorpu} />)}
           />
+          <Route path="/moje-porudzbine" element={samoZaPrijavljene(<MojePorudzbine korisnik={korisnik} />)} />
           <Route path="*" element={<NePostoji />} />
         </Routes>
       </main>
