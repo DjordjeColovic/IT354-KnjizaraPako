@@ -52,6 +52,7 @@ Urađeno:
 - korpa i poručivanje
 - pregled i otkazivanje porudžbina
 - optimizacija učitavanja i upisa podataka
+- administratorski panel: pregled i knjige
 
 ## Servis za podatke
 

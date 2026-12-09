@@ -10,6 +10,8 @@ import Registracija from "./stranice/Registracija.jsx";
 import Korpa from "./stranice/Korpa.jsx";
 import Porucivanje from "./stranice/Porucivanje.jsx";
 import MojePorudzbine from "./stranice/MojePorudzbine.jsx";
+import Admin from "./stranice/Admin.jsx";
+import Zabranjeno from "./stranice/Zabranjeno.jsx";
 import NePostoji from "./stranice/NePostoji.jsx";
 import { ucitajKorisnika, sacuvajKorisnika, obrisiKorisnika, ucitajKorpu, sacuvajKorpu } from "./sesija.js";
 
@@ -76,6 +78,16 @@ function App() {
     return stranica;
   }
 
+  function samoZaAdmina(stranica) {
+    if (!korisnik) {
+      return <Prijava prijavi={prijavi} zasticenaStranica={true} />;
+    }
+    if (korisnik.uloga !== "admin") {
+      return <Zabranjeno />;
+    }
+    return stranica;
+  }
+
   return (
     <>
       <Zaglavlje korisnik={korisnik} brojUKorpi={brojUKorpi} odjavi={odjavi} />
@@ -97,6 +109,7 @@ function App() {
             element={samoZaPrijavljene(<Porucivanje korisnik={korisnik} korpa={korpa} isprazniKorpu={isprazniKorpu} />)}
           />
           <Route path="/moje-porudzbine" element={samoZaPrijavljene(<MojePorudzbine korisnik={korisnik} />)} />
+          <Route path="/admin" element={samoZaAdmina(<Admin korisnik={korisnik} />)} />
           <Route path="*" element={<NePostoji />} />
         </Routes>
       </main>
