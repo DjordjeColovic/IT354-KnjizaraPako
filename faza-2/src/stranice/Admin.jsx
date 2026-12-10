@@ -2,12 +2,16 @@ import { useState, useEffect } from "react";
 import Poruka from "../komponente/Poruka.jsx";
 import Pregled from "../admin/Pregled.jsx";
 import AdminKnjige from "../admin/AdminKnjige.jsx";
+import AdminAutori from "../admin/AdminAutori.jsx";
+import AdminZanrovi from "../admin/AdminZanrovi.jsx";
 import { ucitaj } from "../api.js";
 import { greska, uspeh } from "../pomocne.js";
 
 const TABOVI = [
   { naziv: "pregled", tekst: "Pregled" },
-  { naziv: "knjige", tekst: "Knjige" }
+  { naziv: "knjige", tekst: "Knjige" },
+  { naziv: "autori", tekst: "Autori" },
+  { naziv: "zanrovi", tekst: "Žanrovi" }
 ];
 
 function Admin({ korisnik }) {
@@ -75,6 +79,8 @@ function Admin({ korisnik }) {
 
       {aktivanTab === "pregled" && <Pregled podaci={podaci} />}
       {aktivanTab === "knjige" && <AdminKnjige podaci={podaci} izvrsi={izvrsi} setPoruka={setPoruka} />}
+      {aktivanTab === "autori" && <AdminAutori podaci={podaci} izvrsi={izvrsi} setPoruka={setPoruka} />}
+      {aktivanTab === "zanrovi" && <AdminZanrovi podaci={podaci} izvrsi={izvrsi} setPoruka={setPoruka} />}
     </>
   );
 }

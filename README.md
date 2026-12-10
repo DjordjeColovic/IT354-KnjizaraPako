@@ -53,6 +53,7 @@ Urađeno:
 - pregled i otkazivanje porudžbina
 - optimizacija učitavanja i upisa podataka
 - administratorski panel: pregled i knjige
+- administratorski panel: autori i žanrovi
 
 ## Servis za podatke
 
