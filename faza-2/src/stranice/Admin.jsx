@@ -4,6 +4,8 @@ import Pregled from "../admin/Pregled.jsx";
 import AdminKnjige from "../admin/AdminKnjige.jsx";
 import AdminAutori from "../admin/AdminAutori.jsx";
 import AdminZanrovi from "../admin/AdminZanrovi.jsx";
+import AdminPorudzbine from "../admin/AdminPorudzbine.jsx";
+import AdminKorisnici from "../admin/AdminKorisnici.jsx";
 import { ucitaj } from "../api.js";
 import { greska, uspeh } from "../pomocne.js";
 
@@ -11,7 +13,9 @@ const TABOVI = [
   { naziv: "pregled", tekst: "Pregled" },
   { naziv: "knjige", tekst: "Knjige" },
   { naziv: "autori", tekst: "Autori" },
-  { naziv: "zanrovi", tekst: "Žanrovi" }
+  { naziv: "zanrovi", tekst: "Žanrovi" },
+  { naziv: "porudzbine", tekst: "Porudžbine" },
+  { naziv: "korisnici", tekst: "Korisnici" }
 ];
 
 function Admin({ korisnik }) {
@@ -81,6 +85,8 @@ function Admin({ korisnik }) {
       {aktivanTab === "knjige" && <AdminKnjige podaci={podaci} izvrsi={izvrsi} setPoruka={setPoruka} />}
       {aktivanTab === "autori" && <AdminAutori podaci={podaci} izvrsi={izvrsi} setPoruka={setPoruka} />}
       {aktivanTab === "zanrovi" && <AdminZanrovi podaci={podaci} izvrsi={izvrsi} setPoruka={setPoruka} />}
+      {aktivanTab === "porudzbine" && <AdminPorudzbine podaci={podaci} izvrsi={izvrsi} />}
+      {aktivanTab === "korisnici" && <AdminKorisnici podaci={podaci} izvrsi={izvrsi} setPoruka={setPoruka} administrator={korisnik} />}
     </>
   );
 }

@@ -15,7 +15,7 @@ Entiteti: korisnik, žanr, autor, knjiga, porudžbina, stavka porudžbine i rece
 | Faza | Podfolder | Tehnologije | Status |
 |---|---|---|---|
 | 1 | faza-1 | HTML, CSS, JavaScript, fetch | završena |
-| 2 | faza-2 | React, React Router, običan CSS | u izradi |
+| 2 | faza-2 | React, React Router, običan CSS | završena |
 | 3 | faza-3 | Tailwind CSS, useContext | nije započeta |
 | 4 | faza-4 | nova biblioteka | nije započeta |
 | 5 | faza-5 | AI servis preko API-ja | nije započeta |
@@ -54,6 +54,7 @@ Urađeno:
 - optimizacija učitavanja i upisa podataka
 - administratorski panel: pregled i knjige
 - administratorski panel: autori i žanrovi
+- administratorski panel: porudžbine i korisnici
 
 ## Servis za podatke
 
