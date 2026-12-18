@@ -16,7 +16,7 @@ Entiteti: korisnik, žanr, autor, knjiga, porudžbina, stavka porudžbine i rece
 |---|---|---|---|
 | 1 | faza-1 | HTML, CSS, JavaScript, fetch | završena |
 | 2 | faza-2 | React, React Router, običan CSS | završena |
-| 3 | faza-3 | Tailwind CSS, useContext | nije započeta |
+| 3 | faza-3 | Tailwind CSS, useContext | u izradi |
 | 4 | faza-4 | nova biblioteka | nije započeta |
 | 5 | faza-5 | AI servis preko API-ja | nije započeta |
 
@@ -55,6 +55,12 @@ Urađeno:
 - administratorski panel: pregled i knjige
 - administratorski panel: autori i žanrovi
 - administratorski panel: porudžbine i korisnici
+
+## Faza 3
+
+Urađeno:
+
+- Vite projekat sa Tailwind CSS-om
 
 ## Servis za podatke
 
@@ -107,6 +113,18 @@ npm run dev
 ```
 
 Aplikacija je dostupna na adresi http://localhost:5173.
+
+## Pokretanje faze 3
+
+Servis za podatke se pokreće isto kao za fazu 2. Zatim se u drugom terminalu pokreće treća faza:
+
+```
+cd faza-3
+npm install
+npm run dev
+```
+
+Aplikacija je dostupna na adresi http://localhost:5173. Faze 2 i 3 koriste isti port, pa se pokreće jedna po jedna.
 
 ## Test nalozi
 
