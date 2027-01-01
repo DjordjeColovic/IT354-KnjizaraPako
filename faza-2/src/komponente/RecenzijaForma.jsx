@@ -4,6 +4,7 @@ import Poruka from "./Poruka.jsx";
 function RecenzijaForma({ recenzijaZaIzmenu, poruka, setPoruka, sacuvajRecenziju, otkaziIzmenu }) {
   const [ocena, setOcena] = useState("");
   const [tekst, setTekst] = useState("");
+  const [slanje, setSlanje] = useState(false);
   const sekcija = useRef(null);
 
   useEffect(() => {
@@ -27,7 +28,9 @@ function RecenzijaForma({ recenzijaZaIzmenu, poruka, setPoruka, sacuvajRecenziju
       setPoruka({ tekst: "Utisak mora da ima najmanje 5 karaktera.", tip: "greska" });
       return;
     }
+    setSlanje(true);
     await sacuvajRecenziju(Number(ocena), tekst.trim());
+    setSlanje(false);
   }
 
   return (
@@ -51,7 +54,7 @@ function RecenzijaForma({ recenzijaZaIzmenu, poruka, setPoruka, sacuvajRecenziju
           <textarea id="tekst" maxLength="500" value={tekst} onChange={(e) => setTekst(e.target.value)} />
         </div>
         <div className="obrazac-dno">
-          <button type="submit" className="dugme">{recenzijaZaIzmenu ? "Sačuvaj izmenu" : "Objavi recenziju"}</button>
+          <button type="submit" className="dugme" disabled={slanje}>{recenzijaZaIzmenu ? "Sačuvaj izmenu" : "Objavi recenziju"}</button>
           {recenzijaZaIzmenu && (
             <button type="button" className="dugme dugme-svetlo" onClick={otkaziIzmenu}>Otkaži izmenu</button>
           )}

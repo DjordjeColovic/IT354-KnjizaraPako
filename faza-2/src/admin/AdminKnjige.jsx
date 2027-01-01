@@ -1,7 +1,7 @@
 import { useState } from "react";
 import Tabela from "./Tabela.jsx";
 import { formatCena, imeAutora, greska } from "../pomocne.js";
-import { kreiraj, izmeni, obrisi } from "../api.js";
+import { ucitaj, kreiraj, izmeni, obrisi } from "../api.js";
 
 const PRAZNA_KNJIGA = {
   naslov: "",
@@ -90,7 +90,12 @@ function AdminKnjige({ podaci, izvrsi, setPoruka }) {
     }
     if (knjigaZaIzmenu) {
       const id = knjigaZaIzmenu.id;
-      izvrsi(() => izmeni("/knjige/" + id, { id, ...knjiga }), "Knjiga je izmenjena.");
+      const staroStanje = knjigaZaIzmenu.naStanju;
+      izvrsi(async () => {
+        const trenutna = await ucitaj("/knjige/" + id);
+        const naStanju = knjiga.naStanju === staroStanje ? trenutna.naStanju : knjiga.naStanju;
+        await izmeni("/knjige/" + id, { id, ...knjiga, naStanju });
+      }, "Knjiga je izmenjena.");
     } else {
       izvrsi(() => kreiraj("/knjige", knjiga), "Knjiga je dodata.");
     }

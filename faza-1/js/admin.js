@@ -194,7 +194,12 @@ formaKnjiga.addEventListener("submit", (dogadjaj) => {
   }
   if (knjigaZaIzmenu) {
     const id = knjigaZaIzmenu.id;
-    izvrsi(() => izmeni("/knjige/" + id, { id, ...knjiga }), "Knjiga je izmenjena.");
+    const staroStanje = knjigaZaIzmenu.naStanju;
+    izvrsi(async () => {
+      const trenutna = await ucitaj("/knjige/" + id);
+      const naStanju = knjiga.naStanju === staroStanje ? trenutna.naStanju : knjiga.naStanju;
+      await izmeni("/knjige/" + id, { id, ...knjiga, naStanju });
+    }, "Knjiga je izmenjena.");
   } else {
     izvrsi(() => kreiraj("/knjige", knjiga), "Knjiga je dodata.");
   }
@@ -410,13 +415,19 @@ function promeniStatus(id, status) {
   if (status === "otkazana" && !confirm("Otkazati porudžbinu #" + id + "? Knjige se vraćaju na stanje.")) {
     return;
   }
+  const prikazana = podaci.porudzbine.find((element) => element.id === id);
   izvrsi(async () => {
+    const porudzbina = await ucitaj("/porudzbine/" + id);
+    if (porudzbina.status !== prikazana.status) {
+      throw new Error("Porudžbina je u međuvremenu promenjena. Osvežite stranicu.");
+    }
     await promeni("/porudzbine/" + id, { status });
     if (status === "otkazana") {
       const stavke = podaci.stavke.filter((stavka) => stavka.porudzbinaId === id);
+      const knjige = await ucitaj("/knjige?" + upitPoId("id", stavke.map((stavka) => stavka.knjigaId)));
       await Promise.all(
         stavke.map((stavka) => {
-          const knjiga = podaci.knjige.find((element) => element.id === stavka.knjigaId);
+          const knjiga = knjige.find((element) => element.id === stavka.knjigaId);
           return knjiga ? promeni("/knjige/" + knjiga.id, { naStanju: knjiga.naStanju + stavka.kolicina }) : null;
         })
       );

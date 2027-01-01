@@ -169,6 +169,7 @@ formaRecenzija.addEventListener("submit", async (dogadjaj) => {
     return;
   }
 
+  dugmeRecenzija.disabled = true;
   try {
     if (recenzijaZaIzmenu) {
       const izmenjena = await izmeni("/recenzije/" + recenzijaZaIzmenu.id, { ...recenzijaZaIzmenu, ocena, tekst });
@@ -188,6 +189,8 @@ formaRecenzija.addEventListener("submit", async (dogadjaj) => {
     prikaziRecenzije();
   } catch (greska) {
     prikaziPoruku(porukaRecenzija, greska.message);
+  } finally {
+    dugmeRecenzija.disabled = false;
   }
 });
 

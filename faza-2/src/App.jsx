@@ -37,25 +37,26 @@ function App() {
   }
 
   function dodajUKorpu(knjigaId, kolicina, naStanju) {
-    const postojeca = korpa.find((stavka) => stavka.knjigaId === knjigaId);
+    const trenutnaKorpa = ucitajKorpu(korisnik);
+    const postojeca = trenutnaKorpa.find((stavka) => stavka.knjigaId === knjigaId);
     const vecUKorpi = postojeca ? postojeca.kolicina : 0;
     if (vecUKorpi + kolicina > naStanju) {
       return false;
     }
     if (postojeca) {
-      postaviKorpu(korpa.map((stavka) => (stavka.knjigaId === knjigaId ? { ...stavka, kolicina: stavka.kolicina + kolicina } : stavka)));
+      postaviKorpu(trenutnaKorpa.map((stavka) => (stavka.knjigaId === knjigaId ? { ...stavka, kolicina: stavka.kolicina + kolicina } : stavka)));
     } else {
-      postaviKorpu([...korpa, { knjigaId, kolicina }]);
+      postaviKorpu([...trenutnaKorpa, { knjigaId, kolicina }]);
     }
     return true;
   }
 
   function promeniKolicinu(knjigaId, kolicina) {
-    postaviKorpu(korpa.map((stavka) => (stavka.knjigaId === knjigaId ? { ...stavka, kolicina } : stavka)));
+    postaviKorpu(ucitajKorpu(korisnik).map((stavka) => (stavka.knjigaId === knjigaId ? { ...stavka, kolicina } : stavka)));
   }
 
   function ukloniIzKorpe(knjigaId) {
-    postaviKorpu(korpa.filter((stavka) => stavka.knjigaId !== knjigaId));
+    postaviKorpu(ucitajKorpu(korisnik).filter((stavka) => stavka.knjigaId !== knjigaId));
   }
 
   function isprazniKorpu() {

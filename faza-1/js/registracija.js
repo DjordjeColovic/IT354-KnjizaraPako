@@ -1,5 +1,6 @@
 const formaRegistracija = document.getElementById("forma-registracija");
 const porukaRegistracija = document.getElementById("poruka");
+const dugmeRegistracija = formaRegistracija.querySelector("button");
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const TELEFON_REGEX = /^06\d{7,8}$/;
@@ -48,6 +49,7 @@ formaRegistracija.addEventListener("submit", async (dogadjaj) => {
     return;
   }
 
+  dugmeRegistracija.disabled = true;
   try {
     const postojeci = await ucitaj("/korisnici?email=" + encodeURIComponent(podaci.email));
     if (postojeci.length > 0) {
@@ -62,5 +64,7 @@ formaRegistracija.addEventListener("submit", async (dogadjaj) => {
     window.location.href = "prijava.html?poruka=registracija";
   } catch (greska) {
     prikaziPoruku(porukaRegistracija, greska.message);
+  } finally {
+    dugmeRegistracija.disabled = false;
   }
 });

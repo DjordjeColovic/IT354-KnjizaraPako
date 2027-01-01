@@ -35,6 +35,7 @@ function proveriRegistraciju(podaci) {
 
 function Registracija() {
   const [obrazac, setObrazac] = useState(PRAZAN_OBRAZAC);
+  const [slanje, setSlanje] = useState(false);
   const [poruka, setPoruka] = useState(null);
 
   function promeniPolje(dogadjaj) {
@@ -58,6 +59,7 @@ function Registracija() {
       setPoruka(greska(greskaUnosa));
       return;
     }
+    setSlanje(true);
     try {
       const postojeci = await ucitaj("/korisnici?email=" + encodeURIComponent(podaci.email));
       if (postojeci.length > 0) {
@@ -73,6 +75,8 @@ function Registracija() {
       window.location.href = "/prijava?poruka=registracija";
     } catch (e) {
       setPoruka(greska(e.message));
+    } finally {
+      setSlanje(false);
     }
   }
 
@@ -119,7 +123,7 @@ function Registracija() {
             <input type="password" id="potvrda" name="potvrda" autoComplete="new-password" value={obrazac.potvrda} onChange={promeniPolje} />
           </div>
           <div className="obrazac-dno">
-            <button type="submit" className="dugme">Napravi nalog</button>
+            <button type="submit" className="dugme" disabled={slanje}>Napravi nalog</button>
             <span>
               Već imate nalog? <a href="/prijava">Prijavite se</a>
             </span>
