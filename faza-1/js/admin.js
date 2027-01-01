@@ -93,13 +93,18 @@ function prikaziPregled() {
 
 const formaKnjiga = document.getElementById("forma-knjiga");
 
+function popuniIzbor(id, opcije) {
+  const izbor = document.getElementById(id);
+  const izabrano = izbor.value;
+  izbor.innerHTML = opcije.join("");
+  if (izabrano) {
+    izbor.value = izabrano;
+  }
+}
+
 function popuniIzbore() {
-  document.getElementById("knjiga-autor").innerHTML = podaci.autori
-    .map((autor) => `<option value="${autor.id}">${ocisti(imeAutora(autor))}</option>`)
-    .join("");
-  document.getElementById("knjiga-zanr").innerHTML = podaci.zanrovi
-    .map((zanr) => `<option value="${zanr.id}">${ocisti(zanr.naziv)}</option>`)
-    .join("");
+  popuniIzbor("knjiga-autor", podaci.autori.map((autor) => `<option value="${autor.id}">${ocisti(imeAutora(autor))}</option>`));
+  popuniIzbor("knjiga-zanr", podaci.zanrovi.map((zanr) => `<option value="${zanr.id}">${ocisti(zanr.naziv)}</option>`));
 }
 
 function prikaziKnjigeAdmin() {

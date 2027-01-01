@@ -62,6 +62,7 @@ Urađeno:
 
 - Vite projekat sa Tailwind CSS-om
 - kontekst za korisnika i korpu i zajedničke funkcije
+- glavna komponenta sa zaglavljem i rutama
 
 ## Servis za podatke
 
